@@ -1,0 +1,329 @@
+HTML
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant D'Flavios | Las Mejores Hamburguesas en Trujillo</title>
+    <meta name="description" content="Disfruta de hamburguesas artesanales y una carta variada en Víctor Larco, Trujillo. Sabor increíble a precios accesibles.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-gold: #FFC107;
+            --dark-bg: #121212;
+            --stone-texture: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --text-white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Fondo de Piedra Global con Parallax */
+        .stone-layer {
+            background-image: var(--stone-texture);
+            background-attachment: fixed;
+        }
+
+        /* Iluminación Vignette */
+        .vignette {
+            background: radial-gradient(circle, rgba(18,18,18,0.2) 0%, rgba(18,18,18,0.9) 100%);
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: var(--primary-gold);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+            margin: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-gold);
+            color: #000;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary-gold);
+            color: var(--primary-gold);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+        }
+
+        /* Secciones */
+        section {
+            padding: 100px 10%;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-gold);
+        }
+
+        /* Sobre Nosotros */
+        #about {
+            background-image: var(--stone-texture);
+            text-align: center;
+        }
+
+        .about-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Menú con Glassmorphism */
+        #menu {
+            background: #0a0a0a;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--glass-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.4s;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .menu-card:hover {
+            border-color: var(--primary-gold);
+            transform: scale(1.05);
+        }
+
+        .menu-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .menu-info {
+            padding: 20px;
+        }
+
+        .price-tag {
+            color: var(--primary-gold);
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: block;
+            margin-top: 10px;
+        }
+
+        /* Reseñas */
+        .testimonial-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .testimonial-card {
+            background: #1a1a1a;
+            padding: 30px;
+            border-left: 5px solid var(--primary-gold);
+            width: 300px;
+        }
+
+        .stars { color: var(--primary-gold); margin-bottom: 10px; }
+
+        /* Footer / Contacto */
+        footer {
+            background: #000;
+            padding: 60px 10%;
+            border-top: 1px solid var(--primary-gold);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-item { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .contact-item i { color: var(--primary-gold); font-size: 1.2rem; }
+
+        .map-container {
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            filter: grayscale(1) invert(1); /* Mapa Estilo Dark */
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3.5rem; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body class="stone-layer">
+
+    <header>
+        <div class="vignette"></div>
+        <h1 class="hero-title">Restaurant D'Flavios</h1>
+        <p class="hero-subtitle">Las Mejores Hamburguesas y Carta Variada en Trujillo. Sabor artesanal que conquista la noche.</p>
+        <div>
+            <a href="https://wa.me/51965358443" class="btn btn-primary">Hacer una Reserva</a>
+            <a href="#menu" class="btn btn-outline">Ver Menú</a>
+        </div>
+    </header>
+
+    <section id="about">
+        <h2 class="section-title">Sabor y Rapidez en Víctor Larco</h2>
+        <div class="about-container">
+            <p>En <strong>Restaurant D'Flavios</strong>, nos enorgullecemos de ofrecer una experiencia gastronómica nocturna inigualable en Trujillo. Con una puntuación de <strong>4.3 estrellas</strong>, somos el destino favorito para quienes buscan un sabor agradable a un precio accesible.</p>
+            <p style="margin-top: 20px;">Nuestra misión es combinar la rapidez en la atención con la calidad artesanal de nuestras "Buenas Burgers" y una carta variada que complace a todos los paladares.</p>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2 class="section-title">Nuestra Carta: Variedad para la Noche</h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="menu-info">
+                    <h3>La D'Flavios Burger</h3>
+                    <p>Nuestra hamburguesa insignia: jugosa carne artesanal, queso derretido y salsa especial.</p>
+                    <span class="price-tag">Calidad Premium</span>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1550317138-10000687ad32?auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="menu-info">
+                    <h3>Hamburguesa con Queso</h3>
+                    <p>La simplicidad perfecta para un antojo rápido. Queso cheddar fundido y pan brioche.</p>
+                    <span class="price-tag">Precio Accesible</span>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1573015613045-717962044835?auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="menu-info">
+                    <h3>Papas Fritas Crujientes</h3>
+                    <p>Papas cortadas a mano, doble fritura para el crocante perfecto. El complemento ideal.</p>
+                    <span class="price-tag">El Acompañamiento</span>
+                </div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 40px; font-style: italic;">Consulte por nuestra carta completa de temporada al visitarnos.</p>
+    </section>
+
+    <section id="reviews">
+        <h2 class="section-title">Lo Que Dicen Nuestros Clientes</h2>
+        <div class="testimonial-container">
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Buenas burgers atención rápida, carta variada, recomendado..."</p>
+                <small>- Julio Delgado (Local Guide)</small>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Agradable sabor a un buen precio muy accesible con una buena atención."</p>
+                <small>- Owen Bocanegra Aguilar</small>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Carta variada y con buenos precios, buenas burgers y demás."</p>
+                <small>- Julio Delgado</small>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h3 style="color: var(--primary-gold); margin-bottom: 20px;">Encuéntranos</h3>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Simón Bolívar, Víctor Larco Herrera 13009, Trujillo.</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+51 965 358 443</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Lun - Dom: 18:30 a 23:30</span>
+                </div>
+                <div style="margin-top: 20px; display: flex; gap: 15px;">
+                    <i class="fas fa-utensils"></i> Consumo local
+                    <i class="fas fa-bicycle"></i> Delivery
+                </div>
+            </div>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.123456789!2d-79.0492175!3d-8.1374232!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91ad3d5c64cfdab3%3A0x643e9424051eaf5f!2sRestaurant%20D'Flavios!5e0!3m2!1ses!2spe!4v1234567890" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 50px; opacity: 0.5; font-size: 0.8rem;">
+            &copy; 2026 Restaurant D'Flavios. Todos los derechos reservados. <br>
+            Diseño Profesional - Trujillo, Perú.
+        </div>
+    </footer>
+
+</body>
+</html>
